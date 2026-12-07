@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>REPS X</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════
+       HOME
+  ══════════════════════════════════════════════ -->
+  <section id="view-home" class="view">
+    <header class="home-header">
+      <div>
+        <h1>REPS<span class="blue">X</span></h1>
+        <p class="caption">30 Days Workout Plan</p>
+      </div>
+      <button class="btn-icon-round" id="btn-history" aria-label="Historial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="x-card card">
+      <div class="x-row">
+        <div class="x-card-label">X <strong class="blue">Push-ups</strong> <span class="dim">cómodos</span></div>
+        <div class="stepper">
+          <button class="btn-step" id="xp-dec" aria-label="Bajar push">−</button>
+          <span class="stepper-val" id="xp-val">10</span>
+          <button class="btn-step" id="xp-inc" aria-label="Subir push">+</button>
+        </div>
+      </div>
+      <div class="x-row">
+        <div class="x-card-label">X <strong class="blue">Pull-ups</strong> <span class="dim">cómodos</span></div>
+        <div class="stepper">
+          <button class="btn-step" id="xl-dec" aria-label="Bajar pull">−</button>
+          <span class="stepper-val" id="xl-val">5</span>
+          <button class="btn-step" id="xl-inc" aria-label="Subir pull">+</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Elige tu rutina</p>
+    <div class="day-grid" id="day-grid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       WORKOUT
+  ══════════════════════════════════════════════ -->
+  <section id="view-workout" class="view hidden">
+    <div class="wk-header">
+      <button class="btn-icon-round dim" id="btn-abandon" aria-label="Salir">✕</button>
+      <div class="wk-header-mid">
+        <span class="wk-day-label" id="wk-day-label">Día 1</span>
+        <span class="wk-elapsed" id="wk-elapsed">0:00</span>
+      </div>
+      <button class="btn-finish-wk" id="btn-finish-wk">Finalizar</button>
+    </div>
+
+    <div class="wk-scroll" id="wk-scroll"></div>
+
+    <!-- Rest Timer Sheet -->
+    <div class="rest-sheet hidden" id="rest-sheet">
+      <div class="rest-sheet-pill"></div>
+      <span class="rest-heading">DESCANSO</span>
+      <div class="rest-timer-wrap">
+        <svg class="rest-svg" viewBox="0 0 120 120">
+          <circle class="rest-ring-bg" cx="60" cy="60" r="50"/>
+          <circle class="rest-ring-fg" cx="60" cy="60" r="50" id="rest-ring-fg"
+            style="stroke-dasharray:314;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:60px 60px"/>
+        </svg>
+        <span class="rest-num" id="rest-num">60</span>
+      </div>
+      <div class="rest-adj">
+        <button class="btn-rest-adj" id="rest-minus">−30s</button>
+        <button class="btn-rest-adj" id="rest-plus">+30s</button>
+      </div>
+      <button class="btn-skip-rest" id="btn-skip-rest">Saltar descanso →</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SUMMARY
+  ══════════════════════════════════════════════ -->
+  <section id="view-summary" class="view hidden">
+    <div class="summary-wrap">
+      <div class="summary-trophy">🏆</div>
+      <h2 class="summary-title">¡Entrenamiento<br>completo!</h2>
+      <p class="summary-sub dim" id="summary-sub">Día 1 — Push / Core</p>
+      <div class="summary-stats" id="summary-stats"></div>
+      <textarea class="session-note" id="session-note" placeholder="¿Cómo te sentiste? Nota opcional..."></textarea>
+      <button class="btn-primary" id="btn-save-session">Guardar entrenamiento</button>
+      <button class="btn-text" id="btn-discard">Descartar y salir</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       HISTORY
+  ══════════════════════════════════════════════ -->
+  <section id="view-history" class="view hidden">
+    <div class="nav-bar">
+      <button class="btn-nav-back" id="hist-back">← Volver</button>
+      <span class="nav-title">Historial</span>
+      <span style="width:70px"></span>
+    </div>
+    <div class="hist-list" id="hist-list"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SESSION DETAIL
+  ══════════════════════════════════════════════ -->
+  <section id="view-session-detail" class="view hidden">
+    <div class="nav-bar">
+      <button class="btn-nav-back" id="detail-back">← Historial</button>
+      <span class="nav-title" id="detail-title">Sesión</span>
+      <span style="width:70px"></span>
+    </div>
+    <div class="detail-scroll" id="detail-scroll"></div>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+  }
+</script>
+</body>
+</html>
